@@ -1,0 +1,197 @@
+{
+  "errors": [],
+  "network": [],
+  "screens": {
+    "320": {
+      "overflow": 0,
+      "below": 138,
+      "boardWidth": 306.71875,
+      "controls": 647.609375,
+      "outside": []
+    },
+    "360": {
+      "overflow": 0,
+      "below": 104,
+      "boardWidth": 345.59375,
+      "controls": 686.484375,
+      "outside": []
+    },
+    "375": {
+      "overflow": 0,
+      "below": 92,
+      "boardWidth": 360.171875,
+      "controls": 701.0625,
+      "outside": []
+    },
+    "390": {
+      "overflow": 0,
+      "below": 0,
+      "boardWidth": 378.296875,
+      "controls": 719.1875,
+      "outside": []
+    },
+    "412": {
+      "overflow": 0,
+      "below": 0,
+      "boardWidth": 399.625,
+      "controls": 752.09375,
+      "outside": []
+    },
+    "600": {
+      "overflow": 0,
+      "below": 0,
+      "boardWidth": 518.390625,
+      "controls": 885.265625,
+      "outside": []
+    },
+    "768": {
+      "overflow": 0,
+      "below": 0,
+      "boardWidth": 552.953125,
+      "controls": 926.109375,
+      "outside": []
+    },
+    "844": {
+      "overflow": 0,
+      "below": 283,
+      "boardWidth": 210.59375,
+      "controls": 614.796875,
+      "outside": []
+    },
+    "850": {
+      "overflow": 0,
+      "below": 76,
+      "boardWidth": 388.796875,
+      "controls": 737.953125,
+      "outside": []
+    },
+    "851": {
+      "overflow": 0,
+      "below": 0,
+      "boardWidth": 425.5,
+      "controls": 506.1875,
+      "outside": []
+    },
+    "1024": {
+      "overflow": 0,
+      "below": 0,
+      "boardWidth": 512,
+      "controls": 543.78125,
+      "outside": []
+    },
+    "1091": {
+      "overflow": 0,
+      "below": 0,
+      "boardWidth": 532.890625,
+      "controls": 520.5,
+      "outside": []
+    },
+    "1280": {
+      "overflow": 0,
+      "below": 0,
+      "boardWidth": 525.59375,
+      "controls": 506.1875,
+      "outside": []
+    },
+    "1366": {
+      "overflow": 0,
+      "below": 57,
+      "boardWidth": 560.625,
+      "controls": 576.53125,
+      "outside": []
+    },
+    "1920": {
+      "overflow": 0,
+      "below": 0,
+      "boardWidth": 775,
+      "controls": 735.46875,
+      "outside": []
+    }
+  },
+  "completed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53
+  ],
+  "issues": [
+    "No current indicator on wrapping previous from 1 to 16",
+    "No current indicator on wrapping next from 16 to 1",
+    "One-turn win uses plural moves"
+  ],
+  "music": [
+    "true",
+    0.314631
+  ],
+  "bonusStart": 38,
+  "saved": "16 of 16 pools \u00b7 48 of 48 marks",
+  "noStorage": "Perfect dive"
+}
