@@ -138,6 +138,8 @@ dd{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+
+#board:focus-visible{outline:2px solid #fff2b998;outline-offset:-3px;border-radius:6%}
 </style></head>
 <body>
 <canvas aria-hidden="true" id="sea"></canvas>
@@ -147,7 +149,7 @@ dd{font-size:16px}
 <nav><button id="chart" class="pill"><span data-icon="map"></span>Chart</button><button class="round" id="audio" aria-label="Sound" aria-pressed="false" title="Turn sound on"></button><button id="help" class="round" aria-label="How to play" data-icon="help" title="How to play"></button></nav>
 </header>
 <main>
- <section id="pool"><canvas id="board" role="img" aria-label="Tide pool" aria-describedby="cells"></canvas><span class="sr" id="cells"></span><div id="confetti"></div></section>
+ <section id="pool"><canvas id="board" tabindex="0" role="img" aria-label="Tide pool" aria-describedby="cells"></canvas><span class="sr" id="cells"></span><div id="confetti"></div></section>
  <section class="intro">
   <div class="eyebrow" id="progress"></div>
   <h1 id="title">First light</h1>
@@ -161,7 +163,7 @@ dd{font-size:16px}
   <p id="guide" role="status"></p>
  </section>
  <section id="actions" aria-label="Game controls">
-   <div id="pad" aria-label="Current direction">
+   <div id="pad" role="group" aria-label="Current direction">
     <button class="round" id="d0" aria-label="Swim up" data-icon="up"></button>
     <button class="round" id="d3" aria-label="Swim left" data-icon="left"></button>
     <button class="round" id="d4" data-icon="pulse" aria-label="Wait one turn to clear ink" title="Wait one turn to clear ink · Space"></button>
@@ -176,7 +178,7 @@ dd{font-size:16px}
  </section>
  <small id="input">Swipe or use arrows <i>·</i> Space clears ink</small>
 </main>
-<footer><button id="prev" aria-label="Previous puzzle" data-icon="left"></button><div id="route"></div><button id="next" aria-label="Next puzzle" data-icon="right"></button></footer>
+<footer><button id="prev" aria-label="Previous puzzle" data-icon="left"></button><div id="route" role="img"></div><button id="next" aria-label="Next puzzle" data-icon="right"></button></footer>
 <dialog id="map" aria-labelledby="mapTitle">
  <div class="row"><h2 id="mapTitle">Dive chart</h2><button class="round" data-close aria-label="Close" data-icon="close"></button></div>
  <p id="records"></p>
@@ -196,7 +198,7 @@ dd{font-size:16px}
  <button class="gold" data-close>Back to the reef</button>
 </dialog>
 <dialog id="won" aria-labelledby="wonTitle">
- <div class="resultArt" id="marks"></div>
+ <div class="resultArt" id="marks" role="img"></div>
  <h2 id="wonTitle"></h2>
  <p id="summary"></p>
  <button id="continue" class="gold">Next pool</button>
@@ -837,7 +839,7 @@ function open(i,book=series){
   $('progress').textContent=String(index+1).padStart(2,'0')+' / '+(book===campaign?chapters[level.zone]:'Bonus tide')
   $('title').textContent=level.title
   $('par').textContent=level.par
-  $('route').innerHTML=book===campaign?book.map((v,j)=>'<i class="'+(j===i?'on ': '')+(best[v.id]===3?'full':best[v.id]?'complete':'')+'"></i>').join(''):(index+1)+' of '+bonus.length
+  $('route').innerHTML=book===campaign?book.map((v,j)=>'<i class="'+(j===index?'on ': '')+(best[v.id]===3?'full':best[v.id]?'complete':'')+'"></i>').join(''):(index+1)+' of '+bonus.length
   $('route').setAttribute('aria-label','Pool '+(index+1)+' of '+book.length)
   art.resize(pool,level.zone)
   restart()
@@ -986,9 +988,10 @@ arrows.forEach((_,i)=>$('d'+i).onclick=()=>go(i))
 window.addEventListener('keydown',e=>{
  if(dialog()||e.metaKey||e.ctrlKey||e.altKey)return
  const key=e.key.toLowerCase()
+ if(key===' '&&e.target instanceof HTMLButtonElement)return
  const d=['arrowup','arrowright','arrowdown','arrowleft',' '].indexOf(key)
  const m=['w','d','s','a'].indexOf(key)
- if(d>=0||m>=0){e.preventDefault();if(!e.repeat)go(Math.max(m,d))}
+ if(d>=0||m>=0){e.preventDefault();$('board').focus({preventScroll:true});if(!e.repeat)go(Math.max(m,d))}
  if(!e.repeat){
    if(key==='h')suggest()
    if(key==='r')restart()

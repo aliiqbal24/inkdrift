@@ -16,7 +16,7 @@
 <nav><button id="chart" class="pill"><span data-icon="map"></span>Chart</button><button class="round" id="audio" aria-label="Sound" aria-pressed="false" title="Turn sound on"></button><button id="help" class="round" aria-label="How to play" data-icon="help" title="How to play"></button></nav>
 </header>
 <main>
- <section id="pool"><canvas id="board" role="img" aria-label="Tide pool" aria-describedby="cells"></canvas><span class="sr" id="cells"></span><div id="confetti"></div></section>
+ <section id="pool"><canvas id="board" tabindex="0" role="img" aria-label="Tide pool" aria-describedby="cells"></canvas><span class="sr" id="cells"></span><div id="confetti"></div></section>
  <section class="intro">
   <div class="eyebrow" id="progress"></div>
   <h1 id="title">First light</h1>
@@ -30,7 +30,7 @@
   <p id="guide" role="status"></p>
  </section>
  <section id="actions" aria-label="Game controls">
-   <div id="pad" aria-label="Current direction">
+   <div id="pad" role="group" aria-label="Current direction">
     <button class="round" id="d0" aria-label="Swim up" data-icon="up"></button>
     <button class="round" id="d3" aria-label="Swim left" data-icon="left"></button>
     <button class="round" id="d4" data-icon="pulse" aria-label="Wait one turn to clear ink" title="Wait one turn to clear ink · Space"></button>
@@ -45,7 +45,7 @@
  </section>
  <small id="input">Swipe or use arrows <i>·</i> Space clears ink</small>
 </main>
-<footer><button id="prev" aria-label="Previous puzzle" data-icon="left"></button><div id="route"></div><button id="next" aria-label="Next puzzle" data-icon="right"></button></footer>
+<footer><button id="prev" aria-label="Previous puzzle" data-icon="left"></button><div id="route" role="img"></div><button id="next" aria-label="Next puzzle" data-icon="right"></button></footer>
 <dialog id="map" aria-labelledby="mapTitle">
  <div class="row"><h2 id="mapTitle">Dive chart</h2><button class="round" data-close aria-label="Close" data-icon="close"></button></div>
  <p id="records"></p>
@@ -65,7 +65,7 @@
  <button class="gold" data-close>Back to the reef</button>
 </dialog>
 <dialog id="won" aria-labelledby="wonTitle">
- <div class="resultArt" id="marks"></div>
+ <div class="resultArt" id="marks" role="img"></div>
  <h2 id="wonTitle"></h2>
  <p id="summary"></p>
  <button id="continue" class="gold">Next pool</button>

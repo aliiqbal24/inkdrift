@@ -63,7 +63,7 @@ function open(i,book=series){
   $('progress').textContent=String(index+1).padStart(2,'0')+' / '+(book===campaign?chapters[level.zone]:'Bonus tide')
   $('title').textContent=level.title
   $('par').textContent=level.par
-  $('route').innerHTML=book===campaign?book.map((v,j)=>'<i class="'+(j===i?'on ': '')+(best[v.id]===3?'full':best[v.id]?'complete':'')+'"></i>').join(''):(index+1)+' of '+bonus.length
+  $('route').innerHTML=book===campaign?book.map((v,j)=>'<i class="'+(j===index?'on ': '')+(best[v.id]===3?'full':best[v.id]?'complete':'')+'"></i>').join(''):(index+1)+' of '+bonus.length
   $('route').setAttribute('aria-label','Pool '+(index+1)+' of '+book.length)
   art.resize(pool,level.zone)
   restart()
@@ -212,9 +212,10 @@ arrows.forEach((_,i)=>$('d'+i).onclick=()=>go(i))
 window.addEventListener('keydown',e=>{
  if(dialog()||e.metaKey||e.ctrlKey||e.altKey)return
  const key=e.key.toLowerCase()
+ if(key===' '&&e.target instanceof HTMLButtonElement)return
  const d=['arrowup','arrowright','arrowdown','arrowleft',' '].indexOf(key)
  const m=['w','d','s','a'].indexOf(key)
- if(d>=0||m>=0){e.preventDefault();if(!e.repeat)go(Math.max(m,d))}
+ if(d>=0||m>=0){e.preventDefault();$('board').focus({preventScroll:true});if(!e.repeat)go(Math.max(m,d))}
  if(!e.repeat){
    if(key==='h')suggest()
    if(key==='r')restart()
