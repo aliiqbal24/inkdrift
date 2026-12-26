@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#082631">
+<title>Inkdrift · A tide pool puzzle</title>
+<meta name="description" content="One current moves every squid. Turn their ink into stepping stones and find a way home. 16 little ocean puzzles and an extra tide book.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1Q-12 30 16 27Q44 30 16 1' fill='%23ff916a'/%3E%3Ccircle fill='black' cx='11' cy='19' r='2'/%3E%3Ccircle fill='black' cx='21' cy='19' r='2'/%3E%3C/svg%3E">
+<style>@@STYLE@@</style></head>
+<body>
+<canvas aria-hidden="true" id="sea"></canvas>
+<header>
+<div class="word"><svg viewBox="0 0 46 44" width="45" height="44" aria-hidden="true">
+ <g fill="none" stroke-linecap="round" stroke="#ffbe87" stroke-width="2.4"><path d="M7 27C4 21 18 3 22 3s19 20 15 24Q33 29 22 29Q11 29 7 27Z M13 29q0 9-9 7m15-7q0 15-7 11m13-11q0 13 9 10m-3-10q1 7 9 5"/></g><circle cx="17" cy="21" r="2.1" fill="#fff7cc"/><circle cx="27" cy="21" r="2.1" fill="#fff7cc"/></svg>Inkdrift</div>
+<nav><button id="chart" class="pill"><span data-icon="map"></span>Chart</button><button class="round" id="audio" aria-label="Sound" aria-pressed="false" title="Turn sound on"></button><button id="help" class="round" aria-label="How to play" data-icon="help" title="How to play"></button></nav>
+</header>
+<main>
+ <section id="pool"><canvas id="board" role="img" aria-label="Tide pool" aria-describedby="cells"></canvas><span class="sr" id="cells"></span><div id="confetti"></div></section>
+ <section class="intro">
+  <div class="eyebrow" id="progress"></div>
+  <h1 id="title">First light</h1>
+ </section>
+ <section class="details">
+  <div class="dashboard">
+    <div><span>Moves</span><b id="moves">0</b></div>
+    <div><span>Par</span><b id="par">2</b></div>
+    <div><span>Pearl</span><b class="gem" id="got" role="img" aria-label="Pearl available"></b></div>
+  </div>
+  <p id="guide" role="status"></p>
+ </section>
+ <section id="actions" aria-label="Game controls">
+   <div id="pad" aria-label="Current direction">
+    <button class="round" id="d0" aria-label="Swim up" data-icon="up"></button>
+    <button class="round" id="d3" aria-label="Swim left" data-icon="left"></button>
+    <button class="round" id="d4" data-icon="pulse" aria-label="Wait one turn to clear ink" title="Wait one turn to clear ink · Space"></button>
+    <button class="round" id="d1" aria-label="Swim right" data-icon="right"></button>
+    <button class="round" id="d2" aria-label="Swim down" data-icon="down"></button>
+   </div>
+   <div class="stack">
+     <button id="undo" data-icon="undo" title="Undo · Z">Undo</button>
+     <button id="reset" data-icon="reset" title="Restart · R">Restart</button>
+     <button id="hint" data-icon="hint" title="Hint · H">Hint</button>
+   </div>
+ </section>
+ <small id="input">Swipe or use arrows <i>·</i> Space clears ink</small>
+</main>
+<footer><button id="prev" aria-label="Previous puzzle" data-icon="left"></button><div id="route"></div><button id="next" aria-label="Next puzzle" data-icon="right"></button></footer>
+<dialog id="map" aria-labelledby="mapTitle">
+ <div class="row"><h2 id="mapTitle">Dive chart</h2><button class="round" data-close aria-label="Close" data-icon="close"></button></div>
+ <p id="records"></p>
+ <div id="choices"></div>
+ <button id="dailies" class="gold">Today's tide</button>
+ <p class="caption">A different bonus pool each day. Use the arrows to browse all 56.</p>
+</dialog>
+<dialog id="manual" aria-labelledby="manualTitle">
+ <div class="row"><h2 id="manualTitle">How to swim</h2><button class="round" data-close aria-label="Close" data-icon="close"></button></div>
+ <dl>
+  <dt>Find a home</dt><dd>Swipe across the water or use the arrows. Every squid slides until it bumps into something or curls up in a pink anemone. Each home holds one squid.</dd>
+  <dt>Leave a wake</dt><dd>Violet ink stops swimmers for the next move. Make a wall for another squid. To clear the ink early, use the ripple in the center of the arrows. It costs one turn.</dd>
+  <dt>Catch the pearl</dt><dd>Earn a mark for getting everyone home, another for swimming through the gold pearl and a third for doing both in the fewest possible moves. This target is par.</dd>
+  <dt>Try again</dt><dd>Undo any move. Ask for the next step with Hint. The chart lets you jump to any puzzle. Your best results are stored on this device when possible.</dd>
+ </dl>
+ <p class="caption">Arrows or WASD to swim · Space to wait · Z to undo · R to restart · H for a hint</p>
+ <button class="gold" data-close>Back to the reef</button>
+</dialog>
+<dialog id="won" aria-labelledby="wonTitle">
+ <div class="resultArt" id="marks"></div>
+ <h2 id="wonTitle"></h2>
+ <p id="summary"></p>
+ <button id="continue" class="gold">Next pool</button>
+ <div class="row"><button id="again" data-icon="reset">Replay</button><button id="mapWin" data-icon="map">Dive chart</button></div>
+</dialog>
+<audio id="music" loop preload="none" src="data:audio/mpeg;base64,@@AUDIO@@"></audio>
+<noscript>Please enable JavaScript to play Inkdrift.</noscript>
+<script type="module">@@SCRIPT@@</script>
+</body>
+</html>
