@@ -140,6 +140,58 @@ dd{font-size:16px}
 
 
 #board:focus-visible{outline:2px solid #fff2b998;outline-offset:-3px;border-radius:6%}
+/* Short phones still need the board and the wait control in the same view. */
+@media (max-width:850px) and (max-height:740px) and (orientation:portrait) {
+ :root{--board:min(95vw,calc(100dvh - 325px))}
+ main{width:min(94vw,450px)}
+ header{padding-block:7px 2px}
+ #pool{width:var(--board);justify-self:center}
+ .dashboard{margin:3px 0 5px;padding:6px 0}
+ .stack button{min-height:38px}
+ #pad button.round{min-height:37px;width:37px}
+ #actions{margin:0}
+ #guide{line-height:1.26;font-size:14px}
+ footer{padding:0 0 4px}
+}
+@media (max-height:555px) and (min-width:550px) and (orientation:landscape) {
+ :root{--board:min(51vw,calc(100dvh - 69px))}
+ body{justify-content:center}
+ header{width:min(94vw,1000px);height:46px;padding:4px 0}
+ .word,header .word{font-size:25px;gap:6px}
+ header .word svg{width:26px;height:30px}
+ nav .round,nav .pill{min-height:34px;height:34px;font-size:14px}
+ nav .round{width:34px}
+ main{width:96vw;grid-template-columns:var(--board) minmax(0,350px);grid-template-rows:1fr auto auto 1fr;column-gap:3vw;padding:4px 0 9px}
+ .intro{display:flex;align-items:center;justify-content:space-between;grid-area:1/2;padding:0;align-self:end;gap:8px}
+ .eyebrow{font-size:9px;max-width:34%;line-height:1.21}
+ .eyebrow:before{display:none}
+ h1{font-size:clamp(22px,3.2vw,32px);margin:0;text-align:right}
+ .details{grid-area:2/2;padding:0}
+ .dashboard{margin:7px 0 8px;padding:6px 0}
+ .dashboard span{font-size:9px}
+ .dashboard b{font-size:17px}
+ .dashboard>div{gap:6px}
+ #guide{font-size:14px;line-height:1.25;min-height:2.6em}
+ #pool{grid-area:1/1/5/2}
+ #actions{grid-area:3/2;margin:6px 0 2px;gap:9px;padding:0;justify-content:space-around}
+ #pad button.round{width:clamp(34px,10dvh,46px);min-height:34px}
+ .stack button{min-height:35px;font-size:14px;padding:2px 8px}
+ footer{position:absolute;left:47%;top:4px;padding:0;transform:translateX(-50%);width:max-content;gap:2px}
+ footer button{min-height:34px;min-width:28px}
+ #route{font-size:11px;gap:4px}
+ #route i{width:6px;height:6px}
+ #route i.on{margin:0 4px}
+}
+@media (min-width:550px) and (max-width:679px) and (max-height:555px) and (orientation:landscape){
+ #route{display:none}
+ nav .pill span{display:none}
+}
+@media (max-height:740px) and (max-width:850px){
+ .stack{background:#051e3080;border-radius:14px;padding-inline:4px}
+}
+@media (max-width:850px) and (max-height:740px) and (orientation:portrait){
+ footer button{min-height:34px}
+}
 </style></head>
 <body>
 <canvas aria-hidden="true" id="sea"></canvas>
@@ -902,7 +954,7 @@ function finish(){
  const last=series===campaign&&index===series.length-1
  const all=campaign.every(c=>best[c.id])
  $('wonTitle').textContent=last&&all?'The reef is home':marks===3?'Perfect dive':marks===2?'Treasure found':'Safe and sound'
- $('summary').textContent=n+' moves · Par '+level.par+' · '+(marks===3?'Pearl collected on the shortest route.':marks===2?'Try shaving off '+(n-level.par)+' more '+(n-level.par===1?'move.':'moves.'):'Return for the gold pearl.')
+ $('summary').textContent=n+(n===1?' move · Par ':' moves · Par ')+level.par+' · '+(marks===3?'Pearl collected on the shortest route.':marks===2?'Try shaving off '+(n-level.par)+' more '+(n-level.par===1?'move.':'moves.'):'Return for the gold pearl.')
  $('continue').textContent=last?(all?'Try today’s tide':'Choose a pool'):'Next pool →'
  $('marks').innerHTML=[0,1,2].map(i=>'<span class="'+(marks>i?'lit':'')+'"></span>').join('')
  $('marks').setAttribute('aria-label',marks+' of 3 marks')

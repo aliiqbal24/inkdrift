@@ -126,7 +126,7 @@ function finish(){
  const last=series===campaign&&index===series.length-1
  const all=campaign.every(c=>best[c.id])
  $('wonTitle').textContent=last&&all?'The reef is home':marks===3?'Perfect dive':marks===2?'Treasure found':'Safe and sound'
- $('summary').textContent=n+' moves · Par '+level.par+' · '+(marks===3?'Pearl collected on the shortest route.':marks===2?'Try shaving off '+(n-level.par)+' more '+(n-level.par===1?'move.':'moves.'):'Return for the gold pearl.')
+ $('summary').textContent=n+(n===1?' move · Par ':' moves · Par ')+level.par+' · '+(marks===3?'Pearl collected on the shortest route.':marks===2?'Try shaving off '+(n-level.par)+' more '+(n-level.par===1?'move.':'moves.'):'Return for the gold pearl.')
  $('continue').textContent=last?(all?'Try today’s tide':'Choose a pool'):'Next pool →'
  $('marks').innerHTML=[0,1,2].map(i=>'<span class="'+(marks>i?'lit':'')+'"></span>').join('')
  $('marks').setAttribute('aria-label',marks+' of 3 marks')
